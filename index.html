@@ -1,0 +1,1987 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AL-MUKHTAR — Brand Identity & Product Catalogue</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+  /* ─── TOKENS ─────────────────────────────────────────────────── */
+  :root {
+    --ink:       #0A0C10;
+    --surface:   #F5F3EE;
+    --gold:      #C9A84C;
+    --gold-lt:   #E8C97B;
+    --gold-dk:   #8C6A1E;
+    --steel:     #1C2333;
+    --slate:     #3A4559;
+    --muted:     #7A8599;
+    --line:      rgba(201,168,76,0.25);
+    --white:     #FFFFFF;
+    --accent-teal: #1A6B6B;
+    --radius:    3px;
+    --font-display: 'Cormorant Garamond', serif;
+    --font-body:    'DM Sans', sans-serif;
+    --font-mono:    'Space Mono', monospace;
+  }
+
+  /* ─── RESET ──────────────────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-body);
+    background: var(--surface);
+    color: var(--ink);
+    line-height: 1.6;
+    font-size: 15px;
+  }
+
+  /* ─── UTILITIES ──────────────────────────────────────────────── */
+  .page { max-width: 1120px; margin: 0 auto; padding: 0 40px; }
+  .gold { color: var(--gold); }
+  .muted { color: var(--muted); }
+  .mono { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; }
+  .tag {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 3px 10px;
+    border-radius: var(--radius);
+  }
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 60px 0;
+    opacity: 0.4;
+  }
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--ink);
+  }
+  .section-title strong { font-weight: 700; }
+
+  /* ─── PRINT / SCREEN WRAPPER ─────────────────────────────────── */
+  .catalogue-wrapper { background: var(--surface); }
+
+  /* ══════════════════════════════════════════════════════════════ */
+  /*  COVER PAGE                                                    */
+  /* ══════════════════════════════════════════════════════════════ */
+  .cover {
+    min-height: 100vh;
+    background: var(--steel);
+    display: grid;
+    grid-template-rows: 1fr auto;
+    position: relative;
+    overflow: hidden;
+    color: var(--white);
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 60% at 80% 20%, rgba(201,168,76,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 50% at 10% 80%, rgba(26,107,107,0.15) 0%, transparent 55%);
+  }
+  /* Grid pattern */
+  .cover::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .cover-inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 80px 80px 60px;
+    gap: 40px;
+  }
+  .cover-logo-mark {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .logo-icon {
+    width: 56px;
+    height: 56px;
+  }
+  .logo-wordmark {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .logo-ar {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: 0.05em;
+    line-height: 1;
+  }
+  .logo-en {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+  .cover-headline {
+    max-width: 640px;
+  }
+  .cover-headline h1 {
+    font-family: var(--font-display);
+    font-size: clamp(48px, 7vw, 88px);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--white);
+  }
+  .cover-headline h1 em {
+    font-style: italic;
+    color: var(--gold-lt);
+  }
+  .cover-tagline {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-left: 2px solid var(--gold);
+    padding-left: 16px;
+    margin-top: 24px;
+  }
+  .cover-stats {
+    display: flex;
+    gap: 56px;
+    margin-top: 40px;
+  }
+  .cover-stat-num {
+    font-family: var(--font-display);
+    font-size: 36px;
+    font-weight: 600;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .cover-stat-label {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+  .cover-footer {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 30px 80px;
+    border-top: 1px solid rgba(201,168,76,0.2);
+  }
+  .cover-footer-text {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  /* ══════════════════════════════════════════════════════════════ */
+  /*  NAV / TOC BAR                                                 */
+  /* ══════════════════════════════════════════════════════════════ */
+  .sticky-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(28,35,51,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+  .nav-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 52px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-inner::-webkit-scrollbar { display: none; }
+  .nav-link {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: var(--radius);
+    white-space: nowrap;
+    transition: color 0.2s, background 0.2s;
+  }
+  .nav-link:hover { color: var(--gold); background: rgba(201,168,76,0.08); }
+  .nav-sep { color: rgba(201,168,76,0.3); font-size: 10px; padding: 0 2px; }
+
+  /* ══════════════════════════════════════════════════════════════ */
+  /*  BRAND IDENTITY SECTION                                        */
+  /* ══════════════════════════════════════════════════════════════ */
+  .section { padding: 100px 0; }
+  .section.dark {
+    background: var(--steel);
+    color: var(--white);
+  }
+  .section.dark .section-title { color: var(--white); }
+  .section.dark p { color: rgba(255,255,255,0.7); }
+
+  /* Logo Showcase */
+  .logo-showcase {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-top: 48px;
+  }
+  .logo-variant {
+    padding: 60px 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    min-height: 220px;
+  }
+  .lv-dark { background: var(--steel); }
+  .lv-light { background: var(--surface); border: 1px solid rgba(0,0,0,0.06); }
+  .lv-gold { background: var(--gold); }
+  .lv-teal { background: var(--accent-teal); }
+
+  .logo-full {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .logo-ar-lg { font-family: var(--font-display); font-size: 36px; font-weight: 700; line-height:1; }
+  .logo-en-sm { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase; margin-top: 4px; }
+
+  /* Color palette */
+  .palette {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 16px;
+    margin-top: 40px;
+  }
+  .swatch {
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  }
+  .swatch-color {
+    height: 100px;
+  }
+  .swatch-info {
+    background: var(--white);
+    padding: 14px 16px;
+  }
+  .swatch-name { font-weight: 600; font-size: 13px; color: var(--ink); }
+  .swatch-hex { font-family: var(--font-mono); font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .swatch-role { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+  /* Typography */
+  .type-showcase {
+    margin-top: 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+  .type-card {
+    background: var(--white);
+    border-radius: 8px;
+    padding: 40px;
+    border: 1px solid rgba(0,0,0,0.06);
+  }
+  .type-card.dark-card {
+    background: var(--steel);
+    border-color: rgba(201,168,76,0.2);
+  }
+  .type-sample-display {
+    font-family: var(--font-display);
+    font-size: 48px;
+    font-weight: 300;
+    line-height: 1;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+  .type-sample-body {
+    font-family: var(--font-body);
+    font-size: 15px;
+    color: var(--slate);
+    line-height: 1.7;
+  }
+  .type-sample-mono {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+  }
+
+  /* Brand voice */
+  .voice-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 40px;
+  }
+  .voice-card {
+    background: var(--white);
+    border-radius: 8px;
+    padding: 32px 28px;
+    border-top: 3px solid var(--gold);
+    box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+  }
+  .voice-card h4 {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+  .voice-card p { font-size: 14px; color: var(--slate); line-height: 1.7; }
+  .voice-do { margin-top: 16px; }
+  .voice-do li {
+    font-size: 12px;
+    color: var(--muted);
+    padding: 3px 0;
+    padding-left: 14px;
+    position: relative;
+  }
+  .voice-do li::before { content: '→'; position: absolute; left: 0; color: var(--gold); font-size: 10px; top: 5px; }
+
+  /* Brand story */
+  .story-block {
+    background: var(--steel);
+    border-radius: 12px;
+    padding: 60px 80px;
+    margin-top: 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .story-block::before {
+    content: '«';
+    font-family: var(--font-display);
+    font-size: 240px;
+    color: rgba(201,168,76,0.08);
+    position: absolute;
+    top: -40px;
+    left: 40px;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .story-block p {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 300;
+    line-height: 1.75;
+    color: rgba(255,255,255,0.88);
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+  }
+  .story-block p em { font-style: italic; color: var(--gold-lt); }
+
+  /* ══════════════════════════════════════════════════════════════ */
+  /*  PRODUCT CATALOGUE                                             */
+  /* ══════════════════════════════════════════════════════════════ */
+  .category-header {
+    background: var(--steel);
+    color: var(--white);
+    padding: 60px 80px;
+    margin: 0 -40px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    border-top: 1px solid rgba(201,168,76,0.2);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+  .cat-num {
+    font-family: var(--font-display);
+    font-size: 96px;
+    font-weight: 700;
+    color: rgba(201,168,76,0.15);
+    line-height: 1;
+  }
+  .cat-title-area h2 {
+    font-family: var(--font-display);
+    font-size: 40px;
+    font-weight: 300;
+    color: var(--white);
+  }
+  .cat-title-area h2 strong { font-weight: 700; color: var(--gold); }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+    margin-top: 48px;
+  }
+  .product-card {
+    background: var(--white);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+  }
+  .product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+  }
+  .product-visual {
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .product-visual.bg-dark { background: var(--steel); }
+  .product-visual.bg-slate { background: var(--slate); }
+  .product-visual.bg-gold { background: linear-gradient(135deg, var(--gold-dk), var(--gold)); }
+  .product-visual.bg-teal { background: var(--accent-teal); }
+  .product-visual.bg-ink { background: var(--ink); }
+
+  /* SVG card illustrations */
+  .card-svg {
+    width: 160px;
+    height: 100px;
+    border-radius: 10px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+    position: relative;
+  }
+  .reader-svg {
+    width: 80px;
+    height: 120px;
+  }
+
+  .product-body { padding: 28px 28px 32px; flex: 1; display: flex; flex-direction: column; }
+  .product-cat-tag {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .product-name {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.2;
+    margin-bottom: 14px;
+  }
+  .product-desc {
+    font-size: 13px;
+    color: var(--slate);
+    line-height: 1.65;
+    margin-bottom: 20px;
+  }
+  .feature-list { list-style: none; margin-bottom: 20px; }
+  .feature-list li {
+    font-size: 12.5px;
+    color: var(--slate);
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .feature-list li::before {
+    content: '▸';
+    color: var(--gold);
+    font-size: 10px;
+    margin-top: 3px;
+    flex-shrink: 0;
+  }
+  .spec-table {
+    background: var(--surface);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .spec-row {
+    display: flex;
+    font-size: 12px;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+  }
+  .spec-row:last-child { border-bottom: none; }
+  .spec-key {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+    padding: 9px 14px;
+    width: 44%;
+    flex-shrink: 0;
+    background: rgba(0,0,0,0.03);
+  }
+  .spec-val {
+    padding: 9px 14px;
+    color: var(--slate);
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .use-cases {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: auto;
+  }
+  .use-chip {
+    font-size: 10px;
+    font-family: var(--font-mono);
+    letter-spacing: 0.1em;
+    background: var(--surface);
+    color: var(--slate);
+    border: 1px solid rgba(0,0,0,0.1);
+    border-radius: 100px;
+    padding: 4px 12px;
+  }
+
+  /* Wide product card (2-col span) */
+  .product-card.wide {
+    grid-column: span 2;
+    flex-direction: row;
+  }
+  .product-card.wide .product-visual {
+    width: 300px;
+    min-width: 300px;
+    height: auto;
+  }
+
+  /* ══════════════════════════════════════════════════════════════ */
+  /*  MARKETING SECTION                                             */
+  /* ══════════════════════════════════════════════════════════════ */
+  .homepage-wireframe {
+    background: var(--steel);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-top: 40px;
+    border: 1px solid rgba(201,168,76,0.2);
+  }
+  .hw-bar {
+    background: rgba(255,255,255,0.05);
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .hw-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .hw-section {
+    padding: 40px 48px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .hw-section:last-child { border-bottom: none; }
+  .hw-label {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    color: rgba(201,168,76,0.6);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .hw-h { color: rgba(255,255,255,0.85); font-family: var(--font-display); margin-bottom: 10px; }
+  .hw-p { color: rgba(255,255,255,0.45); font-size: 13px; }
+  .hw-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 20px;
+  }
+  .hw-block {
+    background: rgba(255,255,255,0.04);
+    border-radius: 6px;
+    padding: 20px;
+    border: 1px solid rgba(201,168,76,0.1);
+  }
+  .hw-block-title { font-size: 13px; color: rgba(255,255,255,0.7); font-weight: 600; margin-bottom: 6px; }
+  .hw-block-body { font-size: 11px; color: rgba(255,255,255,0.4); line-height: 1.6; }
+
+  /* LinkedIn posts */
+  .li-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 40px;
+  }
+  .li-card {
+    background: var(--white);
+    border-radius: 10px;
+    padding: 28px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+    border-top: 3px solid var(--gold);
+  }
+  .li-type {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .li-title { font-family: var(--font-display); font-size: 18px; font-weight: 600; color: var(--ink); margin-bottom: 10px; }
+  .li-body { font-size: 13px; color: var(--slate); line-height: 1.65; }
+
+  /* Sales pitch */
+  .pitch-box {
+    background: linear-gradient(135deg, var(--steel) 0%, #0d1220 100%);
+    border-radius: 12px;
+    padding: 64px 72px;
+    margin-top: 40px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(201,168,76,0.2);
+  }
+  .pitch-box::after {
+    content: '';
+    position: absolute;
+    right: -80px;
+    top: -80px;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.12), transparent 70%);
+  }
+  .pitch-box blockquote {
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.6;
+    max-width: 720px;
+    position: relative;
+    z-index: 1;
+  }
+  .pitch-box blockquote em { color: var(--gold-lt); font-style: italic; }
+  .pitch-meta {
+    margin-top: 32px;
+    display: flex;
+    gap: 40px;
+    position: relative;
+    z-index: 1;
+  }
+  .pitch-meta-item { display: flex; flex-direction: column; gap: 4px; }
+  .pitch-meta-label { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.2em; color: var(--muted); text-transform: uppercase; }
+  .pitch-meta-val { font-size: 13px; color: rgba(255,255,255,0.8); }
+
+  /* ══════════════════════════════════════════════════════════════ */
+  /*  FOOTER                                                        */
+  /* ══════════════════════════════════════════════════════════════ */
+  .catalogue-footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.5);
+    padding: 48px 40px;
+  }
+  .footer-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+  }
+  .footer-logo { font-family: var(--font-display); font-size: 22px; font-weight: 700; color: var(--gold); }
+  .footer-note { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; }
+
+  /* ─── RESPONSIVE ─────────────────────────────────────────────── */
+  @media (max-width: 768px) {
+    .cover-inner { padding: 48px 32px; }
+    .cover-footer { padding: 24px 32px; flex-direction: column; align-items: flex-start; gap: 8px; }
+    .cover-stats { flex-direction: column; gap: 24px; }
+    .logo-showcase { grid-template-columns: 1fr; }
+    .type-showcase { grid-template-columns: 1fr; }
+    .voice-grid { grid-template-columns: 1fr; }
+    .story-block { padding: 40px 32px; }
+    .category-header { padding: 40px 32px; flex-direction: column; align-items: flex-start; gap: 12px; }
+    .products-grid { grid-template-columns: 1fr; }
+    .product-card.wide { flex-direction: column; grid-column: span 1; }
+    .product-card.wide .product-visual { width: 100%; height: 200px; }
+    .hw-grid { grid-template-columns: 1fr; }
+    .pitch-box { padding: 40px 32px; }
+    .pitch-meta { flex-direction: column; gap: 16px; }
+    .page { padding: 0 24px; }
+  }
+</style>
+</head>
+<body class="catalogue-wrapper">
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!--  COVER                                                         -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section class="cover" id="cover">
+  <div class="cover-inner">
+    <!-- Logo Mark -->
+    <div class="cover-logo-mark">
+      <svg class="logo-icon" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Hexagonal shield base -->
+        <path d="M28 4L50 16.5V39.5L28 52L6 39.5V16.5L28 4Z" stroke="#C9A84C" stroke-width="1.5" fill="none"/>
+        <!-- Inner geometric: RF signal arcs -->
+        <path d="M28 28 m-8,0 a8,8 0 0,1 16,0" stroke="#C9A84C" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <path d="M28 28 m-13,0 a13,13 0 0,1 26,0" stroke="rgba(201,168,76,0.5)" stroke-width="1" fill="none" stroke-linecap="round"/>
+        <!-- Center dot -->
+        <circle cx="28" cy="28" r="3" fill="#C9A84C"/>
+        <!-- Key cutout symbol inside lower half -->
+        <line x1="28" y1="31" x2="28" y2="40" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="25" y1="37" x2="28" y2="37" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="25" y1="40" x2="28" y2="40" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <div class="logo-wordmark">
+        <div class="logo-ar">المختار</div>
+        <div class="logo-en">AL-MUKHTAR</div>
+      </div>
+    </div>
+
+    <!-- Headline -->
+    <div class="cover-headline">
+      <h1>Access<br/><em>Redefined.</em><br/>Identity<br/>Secured.</h1>
+      <div class="cover-tagline">The Chosen Standard in RFID · NFC · Access Solutions</div>
+    </div>
+
+    <!-- Stats -->
+    <div class="cover-stats">
+      <div>
+        <div class="cover-stat-num">13.56</div>
+        <div class="cover-stat-label">MHz NFC Frequency</div>
+      </div>
+      <div>
+        <div class="cover-stat-num">125</div>
+        <div class="cover-stat-label">KHz RFID Frequency</div>
+      </div>
+      <div>
+        <div class="cover-stat-num">5+</div>
+        <div class="cover-stat-label">Product Categories</div>
+      </div>
+      <div>
+        <div class="cover-stat-num">B2B</div>
+        <div class="cover-stat-label">Professional Grade</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cover-footer">
+    <div class="cover-footer-text">Brand Identity & Product Catalogue — 2025 Edition</div>
+    <div class="cover-footer-text">Confidential · For Trade Use Only</div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!--  STICKY NAV                                                    -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<nav class="sticky-nav">
+  <div class="nav-inner">
+    <span style="font-family:var(--font-display);font-size:14px;font-weight:700;color:var(--gold);margin-right:12px;white-space:nowrap;">المختار</span>
+    <span class="nav-sep">|</span>
+    <a class="nav-link" href="#brand">Brand Identity</a>
+    <span class="nav-sep">·</span>
+    <a class="nav-link" href="#products">Products</a>
+    <span class="nav-sep">·</span>
+    <a class="nav-link" href="#cat1">Combo Cards</a>
+    <span class="nav-sep">·</span>
+    <a class="nav-link" href="#cat2">Access Cards</a>
+    <span class="nav-sep">·</span>
+    <a class="nav-link" href="#cat3">Readers</a>
+    <span class="nav-sep">·</span>
+    <a class="nav-link" href="#cat4">Elevator</a>
+    <span class="nav-sep">·</span>
+    <a class="nav-link" href="#cat5">Custom</a>
+    <span class="nav-sep">·</span>
+    <a class="nav-link" href="#marketing">Marketing</a>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!--  01 — BRAND IDENTITY                                           -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section class="section" id="brand">
+<div class="page">
+
+  <div class="section-label">Section 01</div>
+  <h2 class="section-title">Brand <strong>Identity</strong><br/>& Visual System</h2>
+  <p style="max-width:600px;margin-top:20px;color:var(--slate);font-size:15px;line-height:1.75;">
+    A complete identity system for المختار — engineered to communicate precision, trust, and technological authority across all touchpoints.
+  </p>
+
+  <!-- 1.1 LOGO -->
+  <div style="margin-top:60px;">
+    <div class="section-label">1.1 — Logo System</div>
+    <h3 style="font-family:var(--font-display);font-size:28px;font-weight:600;color:var(--ink);margin-bottom:8px;">The Mark &amp; Wordmark</h3>
+    <p style="color:var(--slate);font-size:14px;max-width:680px;line-height:1.7;margin-bottom:8px;">
+      The logo combines a <strong>hexagonal shield</strong> — universally associated with protection and authority — with <strong>RF signal arcs</strong> emanating from a central access point. The key symbol within the lower field bridges the physical and digital access worlds. The Arabic wordmark <strong>المختار</strong> ("The Chosen") is rendered in a refined serif to balance heritage with modernity.
+    </p>
+    <p style="color:var(--muted);font-size:12px;font-family:var(--font-mono);letter-spacing:0.1em;">
+      CONCEPT: Shield + RF Signal Arcs + Access Key · Style: Geometric Precision · Weight: Light-to-bold contrast
+    </p>
+  </div>
+
+  <div class="logo-showcase">
+    <!-- Dark bg -->
+    <div class="logo-variant lv-dark">
+      <div class="logo-full">
+        <svg width="44" height="44" viewBox="0 0 56 56" fill="none">
+          <path d="M28 4L50 16.5V39.5L28 52L6 39.5V16.5L28 4Z" stroke="#C9A84C" stroke-width="1.5" fill="none"/>
+          <path d="M28 28 m-8,0 a8,8 0 0,1 16,0" stroke="#C9A84C" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <path d="M28 28 m-13,0 a13,13 0 0,1 26,0" stroke="rgba(201,168,76,0.5)" stroke-width="1" fill="none" stroke-linecap="round"/>
+          <circle cx="28" cy="28" r="3" fill="#C9A84C"/>
+          <line x1="28" y1="31" x2="28" y2="40" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="25" y1="37" x2="28" y2="37" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="25" y1="40" x2="28" y2="40" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <div class="logo-ar-lg" style="color:#fff;">المختار</div>
+          <div class="logo-en-sm" style="color:var(--gold);">AL-MUKHTAR · ACCESS SOLUTIONS</div>
+        </div>
+      </div>
+      <div style="font-family:var(--font-mono);font-size:9px;color:var(--muted);letter-spacing:0.2em;">PRIMARY — DARK BACKGROUND</div>
+    </div>
+    <!-- Light bg -->
+    <div class="logo-variant lv-light">
+      <div class="logo-full">
+        <svg width="44" height="44" viewBox="0 0 56 56" fill="none">
+          <path d="M28 4L50 16.5V39.5L28 52L6 39.5V16.5L28 4Z" stroke="#1C2333" stroke-width="1.5" fill="none"/>
+          <path d="M28 28 m-8,0 a8,8 0 0,1 16,0" stroke="#C9A84C" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <path d="M28 28 m-13,0 a13,13 0 0,1 26,0" stroke="rgba(201,168,76,0.5)" stroke-width="1" fill="none" stroke-linecap="round"/>
+          <circle cx="28" cy="28" r="3" fill="#C9A84C"/>
+          <line x1="28" y1="31" x2="28" y2="40" stroke="#1C2333" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="25" y1="37" x2="28" y2="37" stroke="#1C2333" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="25" y1="40" x2="28" y2="40" stroke="#1C2333" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <div class="logo-ar-lg" style="color:var(--ink);">المختار</div>
+          <div class="logo-en-sm" style="color:var(--gold);">AL-MUKHTAR · ACCESS SOLUTIONS</div>
+        </div>
+      </div>
+      <div style="font-family:var(--font-mono);font-size:9px;color:var(--muted);letter-spacing:0.2em;">SECONDARY — LIGHT BACKGROUND</div>
+    </div>
+    <!-- Gold bg -->
+    <div class="logo-variant lv-gold">
+      <div class="logo-full">
+        <svg width="44" height="44" viewBox="0 0 56 56" fill="none">
+          <path d="M28 4L50 16.5V39.5L28 52L6 39.5V16.5L28 4Z" stroke="#fff" stroke-width="1.5" fill="none"/>
+          <path d="M28 28 m-8,0 a8,8 0 0,1 16,0" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <path d="M28 28 m-13,0 a13,13 0 0,1 26,0" stroke="rgba(255,255,255,0.55)" stroke-width="1" fill="none" stroke-linecap="round"/>
+          <circle cx="28" cy="28" r="3" fill="#fff"/>
+          <line x1="28" y1="31" x2="28" y2="40" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="25" y1="37" x2="28" y2="37" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="25" y1="40" x2="28" y2="40" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <div class="logo-ar-lg" style="color:#fff;">المختار</div>
+          <div class="logo-en-sm" style="color:rgba(255,255,255,0.8);">AL-MUKHTAR · ACCESS SOLUTIONS</div>
+        </div>
+      </div>
+      <div style="font-family:var(--font-mono);font-size:9px;color:rgba(255,255,255,0.6);letter-spacing:0.2em;">ACCENT — GOLD BACKGROUND</div>
+    </div>
+    <!-- Teal bg -->
+    <div class="logo-variant lv-teal">
+      <div style="text-align:center;">
+        <svg width="52" height="52" viewBox="0 0 56 56" fill="none">
+          <path d="M28 4L50 16.5V39.5L28 52L6 39.5V16.5L28 4Z" stroke="rgba(201,168,76,0.8)" stroke-width="1.5" fill="rgba(201,168,76,0.08)"/>
+          <path d="M28 28 m-8,0 a8,8 0 0,1 16,0" stroke="#C9A84C" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M28 28 m-13,0 a13,13 0 0,1 26,0" stroke="rgba(201,168,76,0.5)" stroke-width="1" fill="none" stroke-linecap="round"/>
+          <circle cx="28" cy="28" r="3.5" fill="#C9A84C"/>
+          <line x1="28" y1="31.5" x2="28" y2="41" stroke="#C9A84C" stroke-width="2" stroke-linecap="round"/>
+          <line x1="24.5" y1="37.5" x2="28" y2="37.5" stroke="#C9A84C" stroke-width="2" stroke-linecap="round"/>
+          <line x1="24.5" y1="41" x2="28" y2="41" stroke="#C9A84C" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <div style="font-family:var(--font-mono);font-size:9px;color:rgba(255,255,255,0.6);letter-spacing:0.2em;margin-top:8px;">ICON ONLY — ALL CONTEXTS</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 1.2 COLOR PALETTE -->
+  <div class="section-label">1.2 — Color Palette</div>
+  <h3 style="font-family:var(--font-display);font-size:28px;font-weight:600;color:var(--ink);margin-bottom:8px;">Primary &amp; Secondary Colors</h3>
+  <p style="color:var(--slate);font-size:14px;max-width:620px;line-height:1.7;">
+    The palette draws from the language of security hardware: deep steel for authority, antique gold for distinction and heritage, with teal and warm ivory as supporting voices.
+  </p>
+  <div class="palette">
+    <div class="swatch">
+      <div class="swatch-color" style="background:#C9A84C;"></div>
+      <div class="swatch-info"><div class="swatch-name">Signature Gold</div><div class="swatch-hex">#C9A84C</div><div class="swatch-role">Primary Accent</div></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#1C2333;"></div>
+      <div class="swatch-info"><div class="swatch-name">Steel Night</div><div class="swatch-hex">#1C2333</div><div class="swatch-role">Primary Dark</div></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#0A0C10;"></div>
+      <div class="swatch-info"><div class="swatch-name">Deep Ink</div><div class="swatch-hex">#0A0C10</div><div class="swatch-role">Body Text</div></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#F5F3EE;"></div>
+      <div class="swatch-info" style="border:1px solid #eee;"><div class="swatch-name">Warm Ivory</div><div class="swatch-hex">#F5F3EE</div><div class="swatch-role">Background</div></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#1A6B6B;"></div>
+      <div class="swatch-info"><div class="swatch-name">Secure Teal</div><div class="swatch-hex">#1A6B6B</div><div class="swatch-role">Secondary Accent</div></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#E8C97B;"></div>
+      <div class="swatch-info"><div class="swatch-name">Gold Light</div><div class="swatch-hex">#E8C97B</div><div class="swatch-role">Highlight</div></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#8C6A1E;"></div>
+      <div class="swatch-info"><div class="swatch-name">Gold Dark</div><div class="swatch-hex">#8C6A1E</div><div class="swatch-role">Depth / Gradient</div></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#3A4559;"></div>
+      <div class="swatch-info"><div class="swatch-name">Slate</div><div class="swatch-hex">#3A4559</div><div class="swatch-role">Body Text Dark</div></div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 1.3 TYPOGRAPHY -->
+  <div class="section-label">1.3 — Typography System</div>
+  <h3 style="font-family:var(--font-display);font-size:28px;font-weight:600;color:var(--ink);margin-bottom:8px;">Font Pairings</h3>
+  <div class="type-showcase">
+    <div class="type-card">
+      <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:0.2em;color:var(--gold);text-transform:uppercase;margin-bottom:16px;">Display / Heading — Cormorant Garamond</div>
+      <div class="type-sample-display">Aa Bb Cc<br/>المختار</div>
+      <div style="font-family:var(--font-display);font-size:15px;font-weight:300;color:var(--muted);margin-bottom:12px;">Light · Regular · SemiBold · Bold</div>
+      <p style="font-size:13px;color:var(--slate);">Used for: Headlines, product names, pull quotes, taglines. Conveys elegance and heritage authority.</p>
+    </div>
+    <div class="type-card">
+      <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:0.2em;color:var(--gold);text-transform:uppercase;margin-bottom:16px;">Body / UI — DM Sans</div>
+      <div style="font-size:32px;font-weight:300;line-height:1;color:var(--ink);margin-bottom:12px;">Aa Bb Cc</div>
+      <div style="font-size:15px;font-weight:300;color:var(--muted);margin-bottom:12px;">Light · Regular · Medium · SemiBold</div>
+      <p class="type-sample-body">Engineered for clarity in technical documentation, product descriptions, and UI labels. Clean, legible, modern.</p>
+    </div>
+    <div class="type-card dark-card" style="grid-column:span 2;">
+      <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:0.2em;color:var(--gold);text-transform:uppercase;margin-bottom:16px;">Technical / Labels — Space Mono</div>
+      <div class="type-sample-mono" style="font-size:22px;">FREQ: 13.56MHz · PROTOCOL: ISO 14443-A · UID: A3:B7:4C:D2</div>
+      <p style="font-size:12px;color:rgba(255,255,255,0.45);margin-top:16px;">Used for: Specification tables, product codes, frequencies, technical parameters, catalogue numbers.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 1.4 BRAND VOICE -->
+  <div class="section-label">1.4 — Brand Voice</div>
+  <h3 style="font-family:var(--font-display);font-size:28px;font-weight:600;color:var(--ink);margin-bottom:8px;">Tone &amp; Personality</h3>
+  <div class="voice-grid">
+    <div class="voice-card">
+      <h4>Authoritative</h4>
+      <p>We speak as the definitive reference in access technology — confident, precise, never boastful.</p>
+      <ul class="voice-do">
+        <li>State specifications exactly</li>
+        <li>Use active, declarative voice</li>
+        <li>Lead with capability, not features</li>
+      </ul>
+    </div>
+    <div class="voice-card">
+      <h4>Precise</h4>
+      <p>Every claim is backed by data. Technical language is used accurately and with purpose — never as filler.</p>
+      <ul class="voice-do">
+        <li>Include frequencies, protocols, standards</li>
+        <li>Avoid vague adjectives ("advanced," "smart")</li>
+        <li>Quantify where possible</li>
+      </ul>
+    </div>
+    <div class="voice-card">
+      <h4>Trusted</h4>
+      <p>Security is our core promise. Our language reflects the gravity of protecting people and places.</p>
+      <ul class="voice-do">
+        <li>Emphasize compliance &amp; standards</li>
+        <li>Reference real-world use cases</li>
+        <li>Acknowledge security implications</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Tagline -->
+  <div style="margin-top:48px;padding:40px 48px;background:var(--steel);border-radius:10px;border-left:4px solid var(--gold);">
+    <div class="section-label" style="color:rgba(201,168,76,0.6);">Official Tagline</div>
+    <div style="font-family:var(--font-display);font-size:42px;font-weight:300;color:var(--white);line-height:1.2;margin-top:8px;">
+      "The Chosen Standard in Access."
+    </div>
+    <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.25em;color:var(--muted);margin-top:16px;text-transform:uppercase;">Arabic Version: "المعيار المختار في حلول الدخول"</div>
+    <div style="margin-top:24px;">
+      <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:0.2em;color:var(--gold);text-transform:uppercase;margin-bottom:8px;">Alternative Taglines</div>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;">
+        <span style="font-size:13px;color:rgba(255,255,255,0.6);font-family:var(--font-display);">"Access by Design."</span>
+        <span style="color:rgba(255,255,255,0.2);">·</span>
+        <span style="font-size:13px;color:rgba(255,255,255,0.6);font-family:var(--font-display);">"Where Security Meets Intelligence."</span>
+        <span style="color:rgba(255,255,255,0.2);">·</span>
+        <span style="font-size:13px;color:rgba(255,255,255,0.6);font-family:var(--font-display);">"Chosen for Every Door."</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 1.5 BRAND STORY -->
+  <div class="section-label">1.5 — Brand Story</div>
+  <h3 style="font-family:var(--font-display);font-size:28px;font-weight:600;color:var(--ink);margin-bottom:8px;">Our Story</h3>
+  <div class="story-block">
+    <p>
+      In Arabic, <em>Al-Mukhtar</em> means "The Chosen" — and every product in our portfolio is chosen with purpose. We build access solutions for environments where failure is not an option: hospitals, government buildings, luxury hotels, and intelligent residential towers. Our engineering philosophy is simple: a credential should be invisible until it matters, then <em>absolutely reliable</em>. From dual-frequency combo cards that bridge legacy and modern systems, to cloud-connected elevator integrations that move with your operations, المختار delivers access technology that is selected by professionals — and trusted by the people who walk through those doors every day.
+    </p>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 1.6 VISUAL STYLE -->
+  <div class="section-label">1.6 — Visual Style Direction</div>
+  <h3 style="font-family:var(--font-display);font-size:28px;font-weight:600;color:var(--ink);margin-bottom:24px;">Design Language</h3>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;">
+    <div style="padding:24px;background:var(--white);border-radius:8px;box-shadow:0 2px 12px rgba(0,0,0,0.06);">
+      <div style="font-size:28px;margin-bottom:8px;">⬡</div>
+      <div style="font-weight:600;color:var(--ink);margin-bottom:6px;">Geometric Precision</div>
+      <div style="font-size:12px;color:var(--muted);">Hexagons, clean lines, structured grids — no decorative softness</div>
+    </div>
+    <div style="padding:24px;background:var(--white);border-radius:8px;box-shadow:0 2px 12px rgba(0,0,0,0.06);">
+      <div style="font-size:28px;margin-bottom:8px;">◼</div>
+      <div style="font-weight:600;color:var(--ink);margin-bottom:6px;">Corporate Minimal</div>
+      <div style="font-size:12px;color:var(--muted);">Apple-grade whitespace, restrained layout, deliberate negative space</div>
+    </div>
+    <div style="padding:24px;background:var(--white);border-radius:8px;box-shadow:0 2px 12px rgba(0,0,0,0.06);">
+      <div style="font-size:28px;margin-bottom:8px;">◈</div>
+      <div style="font-weight:600;color:var(--ink);margin-bottom:6px;">Premium Dark Mode</div>
+      <div style="font-size:12px;color:var(--muted);">Steel &amp; ink backgrounds with gold accents for premium print/digital</div>
+    </div>
+    <div style="padding:24px;background:var(--white);border-radius:8px;box-shadow:0 2px 12px rgba(0,0,0,0.06);">
+      <div style="font-size:28px;margin-bottom:8px;">◎</div>
+      <div style="font-weight:600;color:var(--ink);margin-bottom:6px;">Technical Realism</div>
+      <div style="font-size:12px;color:var(--muted);">Product photography on dark or neutral backgrounds; hardware close-ups</div>
+    </div>
+    <div style="padding:24px;background:var(--white);border-radius:8px;box-shadow:0 2px 12px rgba(0,0,0,0.06);">
+      <div style="font-size:28px;margin-bottom:8px;">◐</div>
+      <div style="font-weight:600;color:var(--ink);margin-bottom:6px;">Dual-Tone Contrast</div>
+      <div style="font-size:12px;color:var(--muted);">Dark sections alternate with light — creates rhythm and editorial flow</div>
+    </div>
+    <div style="padding:24px;background:var(--white);border-radius:8px;box-shadow:0 2px 12px rgba(0,0,0,0.06);">
+      <div style="font-size:28px;margin-bottom:8px;">⊕</div>
+      <div style="font-weight:600;color:var(--ink);margin-bottom:6px;">Icon System</div>
+      <div style="font-size:12px;color:var(--muted);">Monoline icons, 1.5px stroke, gold on dark — no fills, no gradients</div>
+    </div>
+  </div>
+
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!--  02 — PRODUCT CATALOGUE                                        -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section class="section dark" id="products">
+<div class="page">
+  <div class="section-label" style="color:rgba(201,168,76,0.7);">Section 02</div>
+  <h2 class="section-title">Product <strong>Catalogue</strong><br/>2025 Edition</h2>
+  <p style="max-width:600px;margin-top:20px;color:rgba(255,255,255,0.55);font-size:15px;line-height:1.75;">
+    Five product families. Each engineered to solve a specific layer of your access infrastructure — from the credential in a guest's hand to the relay controlling your elevator shaft.
+  </p>
+
+  <!-- Category index -->
+  <div style="margin-top:48px;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;">
+    <a href="#cat1" style="text-decoration:none;padding:20px;background:rgba(255,255,255,0.05);border-radius:6px;border:1px solid rgba(201,168,76,0.15);display:flex;flex-direction:column;gap:8px;transition:background 0.2s;" onmouseover="this.style.background='rgba(201,168,76,0.1)'" onmouseout="this.style.background='rgba(255,255,255,0.05)'">
+      <span style="font-family:var(--font-mono);font-size:9px;color:var(--gold);letter-spacing:0.2em;">CAT 01</span>
+      <span style="font-family:var(--font-display);font-size:16px;color:var(--white);">RFID/NFC<br/>Combo Cards</span>
+    </a>
+    <a href="#cat2" style="text-decoration:none;padding:20px;background:rgba(255,255,255,0.05);border-radius:6px;border:1px solid rgba(201,168,76,0.15);display:flex;flex-direction:column;gap:8px;transition:background 0.2s;" onmouseover="this.style.background='rgba(201,168,76,0.1)'" onmouseout="this.style.background='rgba(255,255,255,0.05)'">
+      <span style="font-family:var(--font-mono);font-size:9px;color:var(--gold);letter-spacing:0.2em;">CAT 02</span>
+      <span style="font-family:var(--font-display);font-size:16px;color:var(--white);">Access Control<br/>Cards</span>
+    </a>
+    <a href="#cat3" style="text-decoration:none;padding:20px;background:rgba(255,255,255,0.05);border-radius:6px;border:1px solid rgba(201,168,76,0.15);display:flex;flex-direction:column;gap:8px;transition:background 0.2s;" onmouseover="this.style.background='rgba(201,168,76,0.1)'" onmouseout="this.style.background='rgba(255,255,255,0.05)'">
+      <span style="font-family:var(--font-mono);font-size:9px;color:var(--gold);letter-spacing:0.2em;">CAT 03</span>
+      <span style="font-family:var(--font-display);font-size:16px;color:var(--white);">RFID Readers<br/>&amp; Writers</span>
+    </a>
+    <a href="#cat4" style="text-decoration:none;padding:20px;background:rgba(255,255,255,0.05);border-radius:6px;border:1px solid rgba(201,168,76,0.15);display:flex;flex-direction:column;gap:8px;transition:background 0.2s;" onmouseover="this.style.background='rgba(201,168,76,0.1)'" onmouseout="this.style.background='rgba(255,255,255,0.05)'">
+      <span style="font-family:var(--font-mono);font-size:9px;color:var(--gold);letter-spacing:0.2em;">CAT 04</span>
+      <span style="font-family:var(--font-display);font-size:16px;color:var(--white);">Elevator Access<br/>Solutions</span>
+    </a>
+    <a href="#cat5" style="text-decoration:none;padding:20px;background:rgba(255,255,255,0.05);border-radius:6px;border:1px solid rgba(201,168,76,0.15);display:flex;flex-direction:column;gap:8px;transition:background 0.2s;" onmouseover="this.style.background='rgba(201,168,76,0.1)'" onmouseout="this.style.background='rgba(255,255,255,0.05)'">
+      <span style="font-family:var(--font-mono);font-size:9px;color:var(--gold);letter-spacing:0.2em;">CAT 05</span>
+      <span style="font-family:var(--font-display);font-size:16px;color:var(--white);">Custom Branded<br/>Cards</span>
+    </a>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!--  CAT 01 — COMBO CARDS                                          -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section class="section" id="cat1">
+<div class="page">
+
+  <div class="category-header">
+    <div class="cat-num">01</div>
+    <div class="cat-title-area">
+      <div class="section-label" style="color:var(--gold);">Product Category</div>
+      <h2>RFID/NFC <strong>Combo Cards</strong></h2>
+      <p style="color:rgba(255,255,255,0.55);margin-top:8px;font-size:13px;max-width:420px;">Dual-frequency credentials combining 13.56 MHz NFC and 125 KHz RFID in a single card — bridging legacy infrastructure with next-generation access.</p>
+    </div>
+  </div>
+
+  <div class="products-grid" style="margin-top:48px;">
+
+    <!-- P01 -->
+    <div class="product-card">
+      <div class="product-visual bg-dark">
+        <svg width="160" height="100" viewBox="0 0 160 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="10" width="140" height="80" rx="8" fill="#1C2333" stroke="#C9A84C" stroke-width="1"/>
+          <!-- Chip -->
+          <rect x="20" y="30" width="28" height="22" rx="3" fill="#C9A84C" opacity="0.9"/>
+          <line x1="24" y1="34" x2="44" y2="34" stroke="#8C6A1E" stroke-width="0.8"/>
+          <line x1="24" y1="38" x2="44" y2="38" stroke="#8C6A1E" stroke-width="0.8"/>
+          <line x1="24" y1="42" x2="44" y2="42" stroke="#8C6A1E" stroke-width="0.8"/>
+          <line x1="24" y1="46" x2="44" y2="46" stroke="#8C6A1E" stroke-width="0.8"/>
+          <!-- NFC arc -->
+          <path d="M110 42 m-12,0 a12,12 0 0,1 24,0" stroke="#C9A84C" stroke-width="1.5" fill="none"/>
+          <path d="M110 42 m-18,0 a18,18 0 0,1 36,0" stroke="rgba(201,168,76,0.5)" stroke-width="1" fill="none"/>
+          <circle cx="110" cy="42" r="3" fill="#C9A84C"/>
+          <!-- Text lines -->
+          <rect x="20" y="68" width="60" height="4" rx="2" fill="rgba(201,168,76,0.3)"/>
+          <rect x="20" y="76" width="40" height="3" rx="1.5" fill="rgba(255,255,255,0.15)"/>
+          <!-- DUAL FREQ badge -->
+          <rect x="96" y="64" width="52" height="18" rx="3" fill="rgba(201,168,76,0.15)" stroke="rgba(201,168,76,0.4)" stroke-width="0.8"/>
+          <text x="122" y="76" text-anchor="middle" font-size="7" fill="#C9A84C" font-family="monospace">DUAL FREQ</text>
+        </svg>
+      </div>
+      <div class="product-body">
+        <div class="product-cat-tag">AMC-D100 · Combo Card</div>
+        <div class="product-name">DualKey Pro Card</div>
+        <div class="product-desc">The flagship dual-frequency credential. Operates simultaneously on both 13.56 MHz NFC (ISO 14443-A) and 125 KHz EM4100 protocols, making it fully compatible with both legacy and modern readers.</div>
+        <ul class="feature-list">
+          <li>Simultaneous dual-frequency operation</li>
+          <li>MIFARE Classic 1K + EM4100 in single card</li>
+          <li>ISO CR80 standard size (85.6 × 54 mm)</li>
+          <li>Available in PVC, ABS, PET materials</li>
+          <li>White-label or custom printing available</li>
+          <li>Waterproof &amp; heat-resistant laminate</li>
+        </ul>
+        <div class="spec-table">
+          <div class="spec-row"><div class="spec-key">NFC Freq</div><div class="spec-val">13.56 MHz · ISO 14443-A</div></div>
+          <div class="spec-row"><div class="spec-key">RFID Freq</div><div class="spec-val">125 KHz · EM4100</div></div>
+          <div class="spec-row"><div class="spec-key">Memory</div><div class="spec-val">1KB (MIFARE side)</div></div>
+          <div class="spec-row"><div class="spec-key">Read Range</div><div class="spec-val">NFC: 0–10cm · RFID: 0–15cm</div></div>
+          <div class="spec-row"><div class="spec-key">Size</div><div class="spec-val">85.6 × 54 × 0.84 mm</div></div>
+          <div class="spec-row"><div class="spec-key">MOQ</div><div class="spec-val">100 cards</div></div>
+        </div>
+        <div class="use-cases">
+          <span class="use-chip">Hotels</span>
+          <span class="use-chip">Corporate</span>
+          <span class="use-chip">Mixed Systems</span>
+          <span class="use-chip">Upgrade Projects</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- P02 -->
+    <div class="product-card">
+      <div class="product-visual bg-slate">
+        <svg width="160" height="100" viewBox="0 0 160 100" fill="none">
+          <rect x="10" y="10" width="140" height="80" rx="8" fill="linear" stroke="#1A6B6B" stroke-width="1.5"/>
+          <defs><linearGradient id="tg1" x1="10" y1="10" x2="150" y2="90" gradientUnits="userSpaceOnUse"><stop stop-color="#1A6B6B"/><stop offset="1" stop-color="#0d3535"/></linearGradient></defs>
+          <rect x="10" y="10" width="140" height="80" rx="8" fill="url(#tg1)"/>
+          <rect x="20" y="28" width="28" height="22" rx="3" fill="#C9A84C" opacity="0.85"/>
+          <line x1="24" y1="32" x2="44" y2="32" stroke="#8C6A1E" stroke-width="0.8"/>
+          <line x1="24" y1="36" x2="44" y2="36" stroke="#8C6A1E" stroke-width="0.8"/>
+          <line x1="24" y1="40" x2="44" y2="40" stroke="#8C6A1E" stroke-width="0.8"/>
+          <line x1="24" y1="44" x2="44" y2="44" stroke="#8C6A1E" stroke-width="0.8"/>
+          <path d="M108 38 m-10,0 a10,10 0 0,1 20,0" stroke="#E8C97B" stroke-width="1.5" fill="none"/>
+          <path d="M108 38 m-16,0 a16,16 0 0,1 32,0" stroke="rgba(232,201,123,0.4)" stroke-width="1" fill="none"/>
+          <path d="M108 38 m-22,0 a22,22 0 0,1 44,0" stroke="rgba(232,201,123,0.2)" stroke-width="0.8" fill="none"/>
+          <circle cx="108" cy="38" r="3" fill="#E8C97B"/>
+          <rect x="20" y="66" width="80" height="4" rx="2" fill="rgba(255,255,255,0.2)"/>
+          <rect x="20" y="74" width="50" height="3" rx="1.5" fill="rgba(255,255,255,0.1)"/>
+        </svg>
+      </div>
+      <div class="product-body">
+        <div class="product-cat-tag">AMC-D200 · Combo Card</div>
+        <div class="product-name">DualKey Ultra NFC+</div>
+        <div class="product-desc">Enhanced version featuring MIFARE DESFire EV3 on the NFC side for bank-grade encryption, paired with T5577 on the 125 KHz side for multi-protocol legacy compatibility.</div>
+        <ul class="feature-list">
+          <li>DESFire EV3 (AES 128-bit encryption)</li>
+          <li>T5577 multi-protocol emulation (EM, HID, Indala)</li>
+          <li>Anti-cloning security features</li>
+          <li>Programmable user memory sectors</li>
+          <li>Supports multi-application deployment</li>
+        </ul>
+        <div class="spec-table">
+          <div class="spec-row"><div class="spec-key">NFC Chip</div><div class="spec-val">MIFARE DESFire EV3</div></div>
+          <div class="spec-row"><div class="spec-key">RFID Chip</div><div class="spec-val">T5577 (multi-protocol)</div></div>
+          <div class="spec-row"><div class="spec-key">Encryption</div><div class="spec-val">AES-128 / 3DES</div></div>
+          <div class="spec-row"><div class="spec-key">Memory</div><div class="spec-val">8KB (DESFire EV3)</div></div>
+          <div class="spec-row"><div class="spec-key">Transactions</div><div class="spec-val">500,000+ write cycles</div></div>
+          <div class="spec-row"><div class="spec-key">MOQ</div><div class="spec-val">50 cards</div></div>
+        </div>
+        <div class="use-cases">
+          <span class="use-chip">Government</span>
+          <span class="use-chip">Banking</span>
+          <span class="use-chip">High Security</span>
+          <span class="use-chip">Smart Cities</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- P03 -->
+    <div class="product-card">
+      <div class="product-visual bg-gold">
+        <svg width="160" height="100" viewBox="0 0 160 100" fill="none">
+          <defs><linearGradient id="gg1" x1="10" y1="10" x2="150" y2="90" gradientUnits="userSpaceOnUse"><stop stop-color="#8C6A1E"/><stop offset="1" stop-color="#C9A84C"/></linearGradient></defs>
+          <rect x="10" y="10" width="140" height="80" rx="8" fill="url(#gg1)" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+          <rect x="20" y="28" width="28" height="22" rx="3" fill="rgba(255,255,255,0.25)"/>
+          <path d="M108 40 m-12,0 a12,12 0 0,1 24,0" stroke="rgba(255,255,255,0.9)" stroke-width="2" fill="none"/>
+          <path d="M108 40 m-18,0 a18,18 0 0,1 36,0" stroke="rgba(255,255,255,0.5)" stroke-width="1.2" fill="none"/>
+          <circle cx="108" cy="40" r="3.5" fill="white"/>
+          <rect x="20" y="66" width="90" height="4" rx="2" fill="rgba(255,255,255,0.35)"/>
+          <rect x="20" y="74" width="55" height="3" rx="1.5" fill="rgba(255,255,255,0.2)"/>
+          <text x="122" y="22" text-anchor="middle" font-size="7" fill="rgba(255,255,255,0.7)" font-family="monospace">HOTEL</text>
+        </svg>
+      </div>
+      <div class="product-body">
+        <div class="product-cat-tag">AMC-H300 · Combo Card</div>
+        <div class="product-name">HotelKey Combo</div>
+        <div class="product-desc">Purpose-built hotel key card with premium surface finish. Compatible with all major hotel lock systems (ASSA ABLOY, Dormakaba, Salto, Häfele) on both frequency bands.</div>
+        <ul class="feature-list">
+          <li>Compatible with 200+ hotel lock brands</li>
+          <li>Glossy, matte, or soft-touch laminate options</li>
+          <li>RFID-blocking edge coating available</li>
+          <li>UV printing for full-colour branding</li>
+          <li>Holographic overlay security option</li>
+        </ul>
+        <div class="spec-table">
+          <div class="spec-row"><div class="spec-key">Primary</div><div class="spec-val">MIFARE Classic 1K (13.56 MHz)</div></div>
+          <div class="spec-row"><div class="spec-key">Secondary</div><div class="spec-val">EM4100 (125 KHz)</div></div>
+          <div class="spec-row"><div class="spec-key">Surface</div><div class="spec-val">Gloss / Matte / Soft-Touch</div></div>
+          <div class="spec-row"><div class="spec-key">Print</div><div class="spec-val">Full CMYK + Spot Colors</div></div>
+          <div class="spec-row"><div class="spec-key">MOQ</div><div class="spec-val">200 cards</div></div>
+        </div>
+        <div class="use-cases">
+          <span class="use-chip">Hotels</span>
+          <span class="use-chip">Resorts</span>
+          <span class="use-chip">Serviced Apts</span>
+          <span class="use-chip">Hospitality</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!--  CAT 02 — ACCESS CONTROL CARDS                                 -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section class="section" id="cat2" style="background:#F0EDE6;">
+<div class="page">
+  <div class="category-header">
+    <div class="cat-num">02</div>
+    <div class="cat-title-area">
+      <div class="section-label" style="color:var(--gold);">Product Category</div>
+      <h2>Access Control <strong>Cards</strong></h2>
+      <p style="color:rgba(255,255,255,0.55);margin-top:8px;font-size:13px;max-width:420px;">Purpose-specific single-frequency credentials optimised for dedicated access control deployments.</p>
+    </div>
+  </div>
+
+  <div class="products-grid">
+
+    <!-- MIFARE Classic -->
+    <div class="product-card">
+      <div class="product-visual bg-ink">
+        <svg width="160" height="100" viewBox="0 0 160 100" fill="none">
+          <rect x="10" y="10" width="140" height="80" rx="8" fill="#0A0C10" stroke="rgba(201,168,76,0.4)" stroke-width="1"/>
+          <rect x="18" y="25" width="30" height="24" rx="3" fill="rgba(201,168,76,0.2)" stroke="#C9A84C" stroke-width="0.8"/>
+          <rect x="22" y="29" width="22" height="16" rx="2" fill="rgba(201,168,76,0.3)"/>
+          <line x1="26" y1="33" x2="40" y2="33" stroke="#C9A84C" stroke-width="0.7"/>
+          <line x1="26" y1="37" x2="40" y2="37" stroke="#C9A84C" stroke-width="0.7"/>
+          <line x1="26" y1="41" x2="40" y2="41" stroke="#C9A84C" stroke-width="0.7"/>
+          <text x="112" y="45" text-anchor="middle" font-size="9" fill="rgba(201,168,76,0.8)" font-family="monospace" font-weight="bold">MIFARE</text>
+          <text x="112" y="56" text-anchor="middle" font-size="7" fill="rgba(201,168,76,0.5)" font-family="monospace">Classic 1K</text>
+          <rect x="18" y="66" width="70" height="4" rx="2" fill="rgba(201,168,76,0.2)"/>
+          <rect x="18" y="74" width="45" height="3" rx="1.5" fill="rgba(255,255,255,0.1)"/>
+        </svg>
+      </div>
+      <div class="product-body">
+        <div class="product-cat-tag">AMA-M100 · Access Card</div>
+        <div class="product-name">MIFARE Classic 1K</div>
+        <div class="product-desc">Industry-standard NFC access card. The most widely deployed credential globally — compatible with virtually every 13.56 MHz access control panel.</div>
+        <ul class="feature-list">
+          <li>16 sectors × 4 blocks (1KB total memory)</li>
+          <li>3-pass authentication (Crypto-1)</li>
+          <li>Compatible with all NFC readers</li>
+          <li>ISO 14443-A compliant</li>
+        </ul>
+        <div class="spec-table">
+          <div class="spec-row"><div class="spec-key">Standard</div><div class="spec-val">ISO 14443-A</div></div>
+          <div class="spec-row"><div class="spec-key">Frequency</div><div class="spec-val">13.56 MHz</div></div>
+          <div class="spec-row"><div class="spec-key">Memory</div><div class="spec-val">1 KB (16 sectors)</div></div>
+          <div class="spec-row"><div class="spec-key">UID</div><div class="spec-val">4-byte fixed</div></div>
+        </div>
+        <div class="use-cases"><span class="use-chip">Offices</span><span class="use-chip">Schools</span><span class="use-chip">Gyms</span></div>
+      </div>
+    </div>
+
+    <!-- MIFARE DESFire -->
+    <div class="product-card">
+      <div class="product-visual bg-dark">
+        <svg width="160" height="100" viewBox="0 0 160 100" fill="none">
+          <defs><linearGradient id="df1" x1="10" y1="10" x2="150" y2="90"><stop stop-color="#1C2333"/><stop offset="1" stop-color="#0d1520"/></linearGradient></defs>
+          <rect x="10" y="10" width="140" height="80" rx="8" fill="url(#df1)" stroke="#1A6B6B" stroke-width="1.2"/>
+          <rect x="18" y="25" width="30" height="24" rx="3" fill="rgba(26,107,107,0.3)" stroke="#1A6B6B" stroke-width="0.8"/>
+          <rect x="22" y="29" width="22" height="16" rx="2" fill="rgba(26,107,107,0.4)"/>
+          <line x1="26" y1="33" x2="40" y2="33" stroke="#1A6B6B" stroke-width="0.7"/>
+          <line x1="26" y1="37" x2="40" y2="37" stroke="#1A6B6B" stroke-width="0.7"/>
+          <line x1="26" y1="41" x2="40" y2="41" stroke="#1A6B6B" stroke-width="0.7"/>
+          <text x="112" y="42" text-anchor="middle" font-size="8" fill="#1A6B6B" font-family="monospace" font-weight="bold">DESFire</text>
+          <text x="112" y="52" text-anchor="middle" font-size="7" fill="rgba(26,107,107,0.7)" font-family="monospace">EV3 · AES-128</text>
+          <!-- Lock icon -->
+          <rect x="103" y="57" width="18" height="14" rx="2" fill="none" stroke="rgba(26,107,107,0.6)" stroke-width="1"/>
+          <path d="M107 57 v-4 a5,5 0 0,1 10,0 v4" stroke="rgba(26,107,107,0.6)" stroke-width="1" fill="none"/>
+          <circle cx="112" cy="64" r="2" fill="rgba(26,107,107,0.6)"/>
+          <rect x="18" y="66" width="70" height="4" rx="2" fill="rgba(26,107,107,0.2)"/>
+        </svg>
+      </div>
+      <div class="product-body">
+        <div class="product-cat-tag">AMA-D300 · Access Card</div>
+        <div class="product-name">MIFARE DESFire EV3</div>
+        <div class="product-desc">The most secure NFC card on the market. Multi-application support with AES-128 encryption — suitable for cashless payments, time-attendance, and high-security access in a single credential.</div>
+        <ul class="feature-list">
+          <li>AES-128 / 3DES hardware encryption</li>
+          <li>Up to 32 isolated application slots</li>
+          <li>Anti-tearing &amp; transaction integrity</li>
+          <li>Configurable read/write permissions per file</li>
+          <li>Random UID for privacy compliance</li>
+        </ul>
+        <div class="spec-table">
+          <div class="spec-row"><div class="spec-key">Chip</div><div class="spec-val">MIFARE DESFire EV3</div></div>
+          <div class="spec-row"><div class="spec-key">Encryption</div><div class="spec-val">AES-128 / 3DES</div></div>
+          <div class="spec-row"><div class="spec-key">Memory</div><div class="spec-val">2KB / 4KB / 8KB</div></div>
+          <div class="spec-row"><div class="spec-key">Write Cycles</div><div class="spec-val">500,000+</div></div>
+        </div>
+        <div class="use-cases"><span class="use-chip">Government</span><span class="use-chip">Banking</span><span class="use-chip">Transit</span><span class="use-chip">Healthcare</span></div>
+      </div>
+    </div>
+
+    <!-- T5577 -->
+    <div class="product-card">
+      <div class="product-visual" style="background:linear-gradient(135deg,#2a1f0a,#4a3510);">
+        <svg width="160" height="100" viewBox="0 0 160 100" fill="none">
+          <rect x="10" y="10" width="140" height="80" rx="8" fill="rgba(0,0,0,0.3)" stroke="rgba(201,168,76,0.5)" stroke-width="1"/>
+          <rect x="18" y="26" width="28" height="22" rx="3" fill="rgba(201,168,76,0.15)" stroke="rgba(201,168,76,0.4)" stroke-width="0.8"/>
+          <line x1="22" y1="30" x2="42" y2="30" stroke="rgba(201,168,76,0.4)" stroke-width="0.7"/>
+          <line x1="22" y1="34" x2="42" y2="34" stroke="rgba(201,168,76,0.4)" stroke-width="0.7"/>
+          <line x1="22" y1="38" x2="42" y2="38" stroke="rgba(201,168,76,0.4)" stroke-width="0.7"/>
+          <line x1="22" y1="42" x2="42" y2="42" stroke="rgba(201,168,76,0.4)" stroke-width="0.7"/>
+          <text x="110" y="38" text-anchor="middle" font-size="12" fill="rgba(201,168,76,0.9)" font-family="monospace" font-weight="bold">T5577</text>
+          <text x="110" y="52" text-anchor="middle" font-size="7.5" fill="rgba(201,168,76,0.55)" font-family="monospace">125 KHz MULTI</text>
+          <text x="110" y="62" text-anchor="middle" font-size="6.5" fill="rgba(201,168,76,0.4)" font-family="monospace">EM · HID · Indala</text>
+          <rect x="18" y="67" width="65" height="3.5" rx="1.5" fill="rgba(201,168,76,0.2)"/>
+        </svg>
+      </div>
+      <div class="product-body">
+        <div class="product-cat-tag">AMA-T577 · Access Card</div>
+        <div class="product-name">T5577 Multi-Protocol</div>
+        <div class="product-desc">The versatile 125 KHz card that emulates multiple legacy protocols. A single card can be programmed to behave as EM4100, HID, Indala, or other formats — ideal for system upgrades and mixed environments.</div>
+        <ul class="feature-list">
+          <li>Emulates EM4100, HID ProxCard, Indala, Awid</li>
+          <li>On-site programmable via standard writers</li>
+          <li>330-bit EEPROM user memory</li>
+          <li>Password-protected write mode</li>
+        </ul>
+        <div class="spec-table">
+          <div class="spec-row"><div class="spec-key">Frequency</div><div class="spec-val">125 KHz</div></div>
+          <div class="spec-row"><div class="spec-key">Protocols</div><div class="spec-val">EM · HID · Indala · Awid</div></div>
+          <div class="spec-row"><div class="spec-key">Memory</div><div class="spec-val">330-bit EEPROM</div></div>
+          <div class="spec-row"><div class="spec-key">Programming</div><div class="spec-val">Portable writer compatible</div></div>
+        </div>
+        <div class="use-cases"><span class="use-chip">Legacy Upgrade</span><span class="use-chip">Mixed Systems</span><span class="use-chip">Testing</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!--  CAT 03 — READERS & WRITERS                                    -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section class="section" id="cat3">
+<div class="page">
+  <div class="category-header">
+    <div class="cat-num">03</div>
+    <div class="cat-title-area">
+      <div class="section-label" style="color:var(--gold);">Product Category</div>
+      <h2>RFID <strong>Readers &amp; Writers</strong></h2>
+      <p style="color:rgba(255,255,255,0.55);margin-top:8px;font-size:13px;max-width:400px;">The hardware layer — desktop writers for card management, wall-mount readers for access control, and portable programmers for fieldwork.</p>
+    </div>
+  </div>
+
+  <div class="products-grid">
+
+    <!-- Desktop Writer -->
+    <div class="product-card">
+      <div class="product-visual bg-dark">
+        <svg width="140" height="120" viewBox="0 0 140 120" fill="none">
+          <!-- USB Reader body -->
+          <rect x="35" y="20" width="70" height="80" rx="10" fill="#1C2333" stroke="#C9A84C" stroke-width="1"/>
+          <rect x="55" y="10" width="30" height="16" rx="3" fill="#0A0C10" stroke="rgba(201,168,76,0.4)" stroke-width="0.8"/>
+          <!-- Card slot -->
+          <rect x="42" y="55" width="56" height="26" rx="4" fill="rgba(0,0,0,0.4)" stroke="rgba(201,168,76,0.3)" stroke-width="0.8"/>
+          <!-- LED -->
+          <circle cx="70" cy="40" r="5" fill="rgba(26,107,107,0.6)" stroke="#1A6B6B" stroke-width="0.8"/>
+          <circle cx="70" cy="40" r="3" fill="#1A6B6B"/>
+          <!-- NFC symbol on reader -->
+          <path d="M70 68 m-8,0 a8,8 0 0,1 16,0" stroke="#C9A84C" stroke-width="1.2" fill="none"/>
+          <path d="M70 68 m-5,0 a5,5 0 0,1 10,0" stroke="rgba(201,168,76,0.5)" stroke-width="1" fill="none"/>
+          <circle cx="70" cy="68" r="2" fill="#C9A84C"/>
+          <!-- Buttons -->
+          <rect x="45" y="90" width="18" height="6" rx="3" fill="rgba(201,168,76,0.2)" stroke="rgba(201,168,76,0.4)" stroke-width="0.6"/>
+          <rect x="77" y="90" width="18" height="6" rx="3" fill="rgba(201,168,76,0.2)" stroke="rgba(201,168,76,0.4)" stroke-width="0.6"/>
+        </svg>
+      </div>
+      <div class="product-body">
+        <div class="product-cat-tag">AMR-USB1 · Desktop Writer</div>
+        <div class="product-name">ProWrite Desktop Reader/Writer</div>
+        <div class="product-desc">USB-connected desktop unit for encoding, programming, and reading all NFC/RFID card formats. Compatible with Windows, Linux, and macOS. Includes proprietary AMKey management software.</div>
+        <ul class="feature-list">
+          <li>Reads &amp; writes MIFARE Classic, DESFire, Ultralight</li>
+          <li>125 KHz read: EM4100, HID, Indala</li>
+          <li>T5577 encoding for legacy protocol emulation</li>
+          <li>Buzzer + LED status indicators</li>
+          <li>USB HID (plug-and-play, no driver)</li>
+          <li>SDK available (C#, Python, Java)</li>
+        </ul>
+        <div class="spec-table">
+          <div class="spec-row"><div class="spec-key">Interface</div><div class="spec-val">USB 2.0 (HID class)</div></div>
+          <div class="spec-row"><div class="spec-key">NFC Support</div><div class="spec-val">ISO 14443-A/B, ISO 15693</div></div>
+          <div class="spec-row"><div class="spec-key">RFID Support</div><div class="spec-val">125 KHz (EM, HID, T5577)</div></div>
+          <div class="spec-row"><div class="spec-key">OS</div><div class="spec-val">Win / Linux / macOS</div></div>
+          <div class="spec-row"><div class="spec-key">Power</div><div class="spec-val">USB powered (5V)</div></div>
+        </div>
+        <div class="use-cases"><span class="use-chip">Card Encoding</span><span class="use-chip">IT Departments</span><span class="use-chip">Security Teams</span></div>
+      </div>
+    </div>
+
+    <!-- Wall-mount Reader -->
+    <div class="product-card">
+      <div class="product-visual bg-slate">
+        <svg width="100" height="140" viewBox="0 0 100 140" fill="none">
+          <!-- Wall reader body -->
+          <rect x="20" y="15" width="60" height="110" rx="10" fill="#2a3348" stroke="#C9A84C" stroke-width="1"/>
+          <!-- Screen area -->
+          <rect x="28" y="28" width="44" height="30" rx="4" fill="rgba(0,0,0,0.5)"/>
+          <text x="50" y="47" text-anchor="middle" font-size="8" fill="#1A6B6B" font-family="monospace">READY</text>
+          <!-- NFC tap zone -->
+          <rect x="28" y="68" width="44" height="34" rx="4" fill="rgba(201,168,76,0.05)" stroke="rgba(201,168,76,0.3)" stroke-width="0.8" stroke-dasharray="3,3"/>
+          <path d="M50 85 m-9,0 a9,9 0 0,1 18,0" stroke="#C9A84C" stroke-width="1.5" fill="none"/>
+          <path d="M50 85 m-13,0 a13,13 0 0,1 26,0" stroke="rgba(201,168,76,0.45)" stroke-width="1" fill="none"/>
+          <circle cx="50" cy="85" r="2.5" fill="#C9A84C"/>
+          <!-- Keypad dots -->
+          <circle cx="36" cy="115" r="3" fill="rgba(255,255,255,0.2)"/>
+          <circle cx="50" cy="115" r="3" fill="rgba(255,255,255,0.2)"/>
+          <circle cx="64" cy="115" r="3" fill="rgba(255,255,255,0.2)"/>
+          <!-- Status LED strip -->
+          <rect x="28" y="108" width="8" height="4" rx="2" fill="#1A6B6B"/>
+        </svg>
+      </div>
+      <div class="product-body">
+        <div class="product-cat-tag">AMR-WM2 · Wall Reader</div>
+        <div class="product-name">SlimReader Pro Wall Mount</div>
+        <div class="product-desc">Ultra-slim wall-mounted access reader with optional PIN pad. IP65-rated for indoor and outdoor use. Supports Wiegand and RS485 output for seamless integration with any access control panel.</div>
+        <ul class="feature-list">
+          <li>Dual-frequency: 13.56 MHz + 125 KHz</li>
+          <li>Wiegand 26/34-bit &amp; RS485 output</li>
+          <li>Optional OLED display &amp; keypad</li>
+          <li>IP65 weatherproof rating</li>
+          <li>Tamper detection alarm output</li>
+          <li>Reading distance: up to 10 cm</li>
+        </ul>
+        <div class="spec-table">
+          <div class="spec-row"><div class="spec-key">Output</div><div class="spec-val">Wiegand 26/34 · RS485</div></div>
+          <div class="spec-row"><div class="spec-key">Voltage</div><div class="spec-val">12V DC (±10%)</div></div>
+          <div class="spec-row"><div class="spec-key">IP Rating</div><div class="spec-val">IP65</div></div>
+          <div class="spec-row"><div class="spec-key">Dimensions</div><div class="spec-val">86 × 86 × 25 mm</div></div>
+          <div class="spec-row"><div class="spec-key">Temp Range</div><div class="spec-val">-20°C to +65°C</div></div>
+        </div>
+        <div class="use-cases"><span class="use-chip">Office Doors</span><span class="use-chip">Parking</span><span class="use-chip">Gates</span><span class="use-chip">Outdoor</span></div>
+      </div>
+    </div>
+
+    <!-- Portable Writer -->
+    <div class="product-card">
+      <div class="product-visual bg-teal">
+        <svg width="80" height="130" viewBox="0 0 80 130" fill="none">
+          <!-- Handheld device -->
+          <rect x="10" y="10" width="60" height="110" rx="12" fill="rgba(26,107,107,0.4)" stroke="rgba(201,168,76,0.6)" stroke-width="1"/>
+          <!-- Screen -->
+          <rect x="16" y="20" width="48" height="40" rx="4" fill="rgba(0,0,0,0.5)"/>
+          <text x="40" y="38" text-anchor="middle" font-size="7" fill="#C9A84C" font-family="monospace">AM-WRITER</text>
+          <text x="40" y="50" text-anchor="middle" font-size="6" fill="rgba(255,255,255,0.5)" font-family="monospace">T5577 MODE</text>
+          <!-- NFC area on device -->
+          <rect x="16" y="68" width="48" height="30" rx="4" fill="rgba(0,0,0,0.3)" stroke="rgba(201,168,76,0.2)" stroke-width="0.8"/>
+          <path d="M40 83 m-8,0 a8,8 0 0,1 16,0" stroke="#C9A84C" stroke-width="1.5" fill="none"/>
+          <path d="M40 83 m-12,0 a12,12 0 0,1 24,0" stroke="rgba(201,168,76,0.4)" stroke-width="1" fill="none"/>
+          <circle cx="40" cy="83" r="2.5" fill="#C9A84C"/>
+          <!-- Buttons -->
+          <rect x="16" y="106" width="20" height="7" rx="3.5" fill="rgba(201,168,76,0.2)" stroke="rgba(201,168,76,0.5)" stroke-width="0.8"/>
+          <rect x="44" y="106" width="20" height="7" rx="3.5" fill="rgba(201,168,76,0.2)" stroke="rgba(201,168,76,0.5)" stroke-width="0.8"/>
+        </svg>
+      </div>
+      <div class="product-body">
+        <div class="product-cat-tag">AMR-PW3 · Portable Programmer</div>
+        <div class="product-name">FieldWriter Portable Programmer</div>
+        <div class="product-desc">Battery-powered handheld unit for on-site card programming. Copy, clone, and encode RFID/NFC cards without a laptop. Essential tool for installers and field technicians.</div>
+        <ul class="feature-list">
+          <li>Copy EM4100, HID, T5577 cards on-site</li>
+          <li>Rechargeable Li-ion battery (8hr operation)</li>
+          <li>OLED display for UID &amp; mode display</li>
+          <li>200+ card internal memory storage</li>
+          <li>1-button copy operation</li>
+        </ul>
+        <div class="spec-table">
+          <div class="spec-row"><div class="spec-key">Battery</div><div class="spec-val">Li-ion 1200mAh (USB-C)</div></div>
+          <div class="spec-row"><div class="spec-key">Range</div><div class="spec-val">0–5 cm</div></div>
+          <div class="spec-row"><div class="spec-key">Display</div><div class="spec-val">0.96" OLED</div></div>
+          <div class="spec-row"><div class="spec-key">Storage</div><div class="spec-val">200 card UIDs</div></div>
+        </div>
+        <div class="use-cases"><span class="use-chip">Field Installers</span><span class="use-chip">Technicians</span><span class="use-chip">On-Site Work</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!--  CAT 04 — ELEVATOR ACCESS                                      -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section class="section dark" id="cat4">
+<div class="page">
+  <div class="category-header" style="border-color:rgba(201,168,76,0.3);">
+    <div class="cat-num" style="color:rgba(201,168,76,0.12);">04</div>
+    <div class="cat-title-area">
+      <div class="section-label" style="color:var(--gold);">Product Category</div>
+      <h2>Elevator <strong>Access Solutions</strong></h2>
+      <p style="color:rgba(255,255,255,0.55);margin-top:8px;font-size:13px;max-width:420px;">Vertical access control — restricting elevator floors by credential, tenant zone, or time schedule.</p>
+    </div>
+  </div>
+
+  <!-- Wide card for flagship -->
+  <div class="products-grid" style="grid-template-columns:1fr 1fr;">
+
+    <div class="product-card wide" style="background:#1C2333;color:var(--white);grid-column:span 2;">
+      <div class="product-visual bg-ink" style="min-width:280px;">
+        <svg width="200" height="160" viewBox="0 0 200 160" fill="none">
+          <!-- Elevator panel -->
+          <rect x="20" y="10" width="80" height="140" rx="8" fill="#0d1520" stroke="rgba(201,168,76,0.4)" stroke-width="1"/>
+          <!-- Floor buttons -->
+          <circle cx="40" cy="35" r="8" fill="rgba(201,168,76,0.15)" stroke="rgba(201,168,76,0.4)" stroke-width="0.8"/>
+          <text x="40" y="39" text-anchor="middle" font-size="7" fill="#C9A84C" font-family="monospace">B1</text>
+          <circle cx="60" cy="35" r="8" fill="rgba(26,107,107,0.4)" stroke="#1A6B6B" stroke-width="1.5"/>
+          <text x="60" y="39" text-anchor="middle" font-size="7" fill="#1A6B6B" font-family="monospace">1</text>
+          <circle cx="80" cy="35" r="8" fill="rgba(201,168,76,0.15)" stroke="rgba(201,168,76,0.4)" stroke-width="0.8"/>
+          <text x="80" y="39" text-anchor="middle" font-size="7" fill="#C9A84C" font-family="monospace">2</text>
+          <circle cx="40" cy="55" r="8" fill="rgba(201,168,76,0.15)" stroke="rgba(201,168,76,0.4)" stroke-width="0.8"/>
+          <text x="40" y="59" text-anchor="middle" font-size="7" fill="#C9A84C" font-family="monospace">3</text>
+          <circle cx="60" cy="55" r="8" fill="rgba(201,168,76,0.15)" stroke="rgba(201,168,76,0.4)" stroke-width="0.8"/>
+          <text x="60" y="59" text-anchor="middle" font-size="7" fill="#C9A84C" font-family="monospace">4</text>
+          <circle cx="80" cy="55" r="8" fill="rgba(201,168,76,0.15)" stroke="rgba(201,168,76,0.4)" stroke-width="0.8"/>
+          <text x="80" y="59" text-anchor="middle" font-size="7" fill="#C9A84C" font-family="monospace">5</text>
+          <!-- NFC reader strip -->
+          <rect x="28" y="75" width="64" height="36" rx="6" fill="rgba(201,168,76,0.08)" stroke="rgba(201,168,76,0.3)" stroke-width="0.8"/>
+          <path d="M60 93 m-9,0 a9,9 0 0,1 18,0" stroke="#C9A84C" stroke-width="1.5" fill="none"/>
+          <path d="M60 93 m-14,0 a14,14 0 0,1 28,0" stroke="rgba(201,168,76,0.4)" stroke-width="1" fill="none"/>
+          <circle cx="60" cy="93" r="2.5" fill="#C9A84C"/>
+          <!-- Display -->
+          <rect x="28" y="120" width="64" height="20" rx="3" fill="rgba(0,0,0,0.5)"/>
+          <text x="60" y="133" text-anchor="middle" font-size="7" fill="#1A6B6B" font-family="monospace">ACCESS GRANTED</text>
+          <!-- Relay module -->
+          <rect x="120" y="30" width="60" height="80" rx="6" fill="#1C2333" stroke="rgba(201,168,76,0.3)" stroke-width="0.8"/>
+          <text x="150" y="55" text-anchor="middle" font-size="7.5" fill="rgba(201,168,76,0.8)" font-family="monospace">RELAY</text>
+          <text x="150" y="66" text-anchor="middle" font-size="6" fill="rgba(201,168,76,0.5)" font-family="monospace">CONTROLLER</text>
+          <!-- Terminals -->
+          <rect x="126" y="76" width="10" height="8" rx="1" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.2)" stroke-width="0.5"/>
+          <rect x="140" y="76" width="10" height="8" rx="1" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.2)" stroke-width="0.5"/>
+          <rect x="154" y="76" width="10" height="8" rx="1" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.2)" stroke-width="0.5"/>
+          <rect x="168" y="76" width="8" height="8" rx="1" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.2)" stroke-width="0.5"/>
+          <!-- Wire connecting panel to relay -->
+          <path d="M100 90 Q110 90 120 70" stroke="rgba(201,168,76,0.3)" stroke-width="1" stroke-dasharray="3,2" fill="none"/>
+        </svg>
+      </div>
+      <div class="product-body" style="background:transparent;">
+        <div class="product-cat-tag" style="color:var(--gold);">AME-ELV1 · Elevator System</div>
+        <div class="product-name" style="color:var(--white);">ElevateKey Pro — Floor Control System</div>
+        <div class="product-desc" style="color:rgba(255,255,255,0.6);">Complete elevator floor-access control system. A card reader mounts inside the elevator cabin; a relay controller board connects to the existing button panel. Each card or credential is programmed to unlock specific floors — ideal for residential towers, hotels, and multi-tenant office buildings.</div>
+        <ul class="feature-list" style="border-color:rgba(255,255,255,0.06);">
+          <li style="color:rgba(255,255,255,0.7);border-color:rgba(255,255,255,0.06);">Floor-by-floor access restriction per credential</li>
+          <li style="color:rgba(255,255,255,0.7);border-color:rgba(255,255,255,0.06);">Supports up to 64 floors per controller</li>
+          <li style="color:rgba(255,255,255,0.7);border-color:rgba(255,255,255,0.06);">Time-based access schedules (9am–5pm unlock)</li>
+          <li style="color:rgba(255,255,255,0.7);border-color:rgba(255,255,255,0.06);">Full event log (10,000+ entry audit trail)</li>
+          <li style="color:rgba(255,255,255,0.7);border-color:rgba(255,255,255,0.06);">Compatible with MIFARE, DESFire, EM, HID cards</li>
+          <li style="color:rgba(255,255,255,0.7);border-color:rgba(255,255,255,0.06);">RS485 network: up to 32 units per bus</li>
+          <li style="color:rgba(255,255,255,0.7);border-color:rgba(255,255,255,0.06);">Optional cloud management via AMCloud portal</li>
+        </ul>
+        <div class="spec-table" style="background:rgba(255,255,255,0.04);">
+          <div class="spec-row" style="border-color:rgba(255,255,255,0.06);">
+            <div class="spec-key" style="background:rgba(255,255,255,0.03);color:var(--muted);">Cards</div>
+            <div class="spec-val" style="color:rgba(255,255,255,0.7);">Up to 10,000 per controller</div>
+          </div>
+          <div class="spec-row" style="border-color:rgba(255,255,255,0.06);">
+            <div class="spec-key" style="background:rgba(255,255,255,0.03);color:var(--muted);">Floors</div>
+            <div class="spec-val" style="color:rgba(255,255,255,0.7);">Up to 64 relay outputs</div>
+          </div>
+          <div class="spec-row" style="border-color:rgba(255,255,255,0.06);">
+            <div class="spec-key" style="background:rgba(255,255,255,0.03);color:var(--muted);">Relay Rating</div>
+            <div class="spec-val" style="color:rgba(255,255,255,0.7);">30V DC / 2A per output</div>
+          </div>
+          <div class="spec-row" style="border-color:rgba(255,255,255,0.06);">
+            <div class="spec-key" style="background:rgba(255,255,255,0.03);color:var(--muted);">Comms</div>
+            <div class="spec-val" style="color:rgba(255,255,255,0.7);">RS485 / TCP-IP (optional)</div>
+          </div>
+          <div class="spec-row" style="border-color:rgba(255,255,255,0.06);">
+            <div class="spec-key" style="background:rgba(255,255,255,0.03);color:var(--muted);">Power</div>
+            <div class="spec-val" style="color:rgba(255,255,255,0.7);">12–24V DC</div>
+          </div>
+        </div>
+        <div class="use-cases">
+          <span class="use-chip" style="background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.5);border-color:rgba(255,255,255,0.1);">Residential Towers</span>
+          <span class="use-chip" style="background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.5);border-color:rgba(255,255,255,0.1);">Hotels</span>
+          <span class="use-chip" style="background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.5);border-color:rgba(255,255,255,0.1);">Multi-Tenant Offices</span>
+          <span class="use-chip" style="background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.5);border-color:rgba(255,255,255,0.1);">Hospitals</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!--  CAT 05 — CUSTOM BRANDED CARDS                                 -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section class="section" id="cat5" style="background:#F0EDE6;">
+<div class="page">
+  <div class="category-header">
+    <div class="cat-num">05</div>
+    <div class="cat-title-area">
+      <div class="section-label" style="color:var(--gold);">Product Category</div>
+      <h2>Custom <strong>Branded Cards</strong></h2>
+      <p style="color:rgba(255,255,255,0.55);margin-top:8px;font-size:13px;max-width:420px;">Your logo. Your brand. Full custom printing on any card in our range — MOQ from 50 pieces.</p>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:48px;">
+    <div>
+      <div class="section-label">What We Offer</div>
+      <h3 style="font-family:var(--font-display);font-size:28px;color:var(--ink);margin-bottom:20px;">Full Custom<br/>Print &amp; Finish</h3>
+      <ul class="feature-list">
+        <li>Full CMYK + Pantone colour printing</li>
+        <li>Spot UV varnish on logo or pattern</li>
+        <li>Holographic security overlay</li>
+        <li>Signature panel (manual signing)</li>
+        <li>Embossed text or numbers</li>
+        <li>Magnetic stripe encoding (HiCo/LoCo)</li>
+        <li>Barcode / QR code printing</li>
+        <li>Serial number printing</li>
+        <li>RFID-blocking layer (on request)</li>
+        <li>Custom shapes (standard die-cut)</li>
+      </ul>
+      <div style="margin-top:24px;padding:24px;background:var(--steel);border-radius:8px;">
+        <div style="font-family:var(--font-mono);font-size:9px;color:var(--gold);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:12px;">Minimum Order Quantities</div>
+        <div class="spec-table">
+          <div class="spec-row"><div class="spec-key">Plain Cards</div><div class="spec-val" style="color:rgba(255,255,255,0.7);">50 pcs</div></div>
+          <div class="spec-row"><div class="spec-key">1-side Print</div><div class="spec-val" style="color:rgba(255,255,255,0.7);">100 pcs</div></div>
+          <div class="spec-row"><div class="spec-key">2-side Print</div><div class="spec-val" style="color:rgba(255,255,255,0.7);">200 pcs</div></div>
+          <div class="spec-row"><div class="spec-key">Holographic</div><div class="spec-val" style="color:rgba(255,255,255,0.7);">500 pcs</div></div>
+          <div class="spec-row"><div class="spec-key">Lead Time</div><div class="spec-val" style="color:rgba(255,255,255,0.7);">5–10 working days</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-label">Visual Direction for Custom Cards</div>
+      <h3 style="font-family:var(--font-display);font-size:28px;color:var(--ink);margin-bottom:20px;">Design<br/>Templates</h3>
+      <!-- Mock card designs -->
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <!-- Hotel card mock -->
+        <div style="display:flex;align-items:center;gap:16px;padding:20px;background:var(--white);border-radius:8px;box-shadow:0 2px 12px rgba(0,0,0,0.07);">
+          <svg width="90" height="56" viewBox="0 0 90 56" fill="none">
+            <rect width="90" height="56" rx="5" fill="linear"/><defs><linearGradient id="hc" x1="0" y1="0" x2="90" y2="56"><stop stop-color="#1C2333"/><stop offset="1" stop-color="#0d1520"/></linearGradient></defs>
+            <rect width="90" height="56" rx="5" fill="url(#hc)"/>
+            <rect x="6" y="14" width="18" height="14" rx="2" fill="rgba(201,168,76,0.6)"/>
+            <text x="48" y="24" text-anchor="middle" font-size="8" fill="#C9A84C" font-family="serif" font-weight="bold">HOTEL NAME</text>
+            <text x="48" y="36" text-anchor="middle" font-size="5.5" fill="rgba(255,255,255,0.4)" font-family="monospace">ROOM KEY · GUEST ACCESS</text>
+            <path d="M75 40 m-5,0 a5,5 0 0,1 10,0" stroke="rgba(201,168,76,0.6)" stroke-width="1" fill="none"/>
+            <circle cx="75" cy="40" r="1.5" fill="rgba(201,168,76,0.6)"/>
+          </svg>
+          <div>
+            <div style="font-weight:600;font-size:13px;color:var(--ink);">Hotel Key Template</div>
+            <div style="font-size:12px;color:var(--muted);">Dark premium · Gold branding · NFC indicator</div>
+          </div>
+        </div>
+        <!-- Corporate card mock -->
+        <div style="display:flex;align-items:center;gap:16px;padding:20px;background:var(--white);border-radius:8px;box-shadow:0 2px 12px rgba(0,0,0,0.07);">
+          <svg width="90" height="56" viewBox="0 0 90 56" fill="none">
+            <rect width="90" height="56" rx="5" fill="#F5F3EE" stroke="#ddd" stroke-width="0.5"/>
+            <rect x="6" y="14" width="18" height="14" rx="2" fill="rgba(201,168,76,0.4)"/>
+            <text x="48" y="22" text-anchor="middle" font-size="7.5" fill="#1C2333" font-family="serif" font-weight="bold">COMPANY NAME</text>
+            <text x="48" y="32" text-anchor="middle" font-size="5" fill="#7A8599" font-family="monospace">EMPLOYEE · ACCESS ID</text>
+            <text x="48" y="46" text-anchor="middle" font-size="4.5" fill="#C9A84C" font-family="monospace">ID: 00247 · DEPT: ENG</text>
+          </svg>
+          <div>
+            <div style="font-weight:600;font-size:13px;color:var(--ink);">Corporate ID Template</div>
+            <div style="font-size:12px;color:var(--muted);">Light · Employee info · Department coding</div>
+          </div>
+        </div>
+        <!-- Residential card mock -->
+        <div style="display:flex;align-items:center;gap:16px;padding:20px;background:var(--white);border-radius:8px;box-shadow:0 2px 12px rgba(0,0,0,0.07);">
+          <svg width="90" height="56" viewBox="0 0 90 56" fill="none">
+            <defs><linearGradient id="rc" x1="0" y1="0" x2="90" y2="56"><stop stop-color="#1A6B6B"/><stop offset="1" stop-color="#0d3535"/></linearGradient></defs>
+            <rect width="90" height="56" rx="5" fill="url(#rc)"/>
+            <rect x="6" y="14" width="18" height="14" rx="2" fill="rgba(255,255,255,0.25)"/>
+            <text x="48" y="23" text-anchor="middle" font-size="7.5" fill="rgba(255,255,255,0.9)" font-family="serif" font-weight="bold">TOWER RESIDENCES</text>
+            <text x="48" y="34" text-anchor="middle" font-size="5" fill="rgba(255,255,255,0.5)" font-family="monospace">RESIDENT ACCESS · APT 14B</text>
+            <path d="M76 42 m-5,0 a5,5 0 0,1 10,0" stroke="rgba(255,255,255,0.6)" stroke-width="1" fill="none"/>
+            <circle cx="76" cy="42" r="1.5" fill="rgba(255,255,255,0.6)"/>
+          </svg>
+          <div>
+            <div style="font-weight:600;font-size:13px;color:var(--ink);">Residential Template</div>
+            <div style="font-size:12px;color:var(--muted);">Teal · Apartment ID · Resident branding</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!--  03 — MARKETING & GO-TO-MARKET                                 -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section class="section" id="marketing">
+<div class="page">
+
+  <div class="section-label">Section 03</div>
+  <h2 class="section-title">Marketing &amp;<br/><strong>Go-to-Market</strong></h2>
+
+  <div class="divider"></div>
+
+  <!-- Website Structure -->
+  <div class="section-label">3.1 — Website Homepage Structure</div>
+  <h3 style="font-family:var(--font-display);font-size:28px;font-weight:600;color:var(--ink);margin-bottom:8px;">Homepage Architecture</h3>
+  <div class="homepage-wireframe">
+    <div class="hw-bar">
+      <div class="hw-dot" style="background:#ff5f57;"></div>
+      <div class="hw-dot" style="background:#ffbd2e;"></div>
+      <div class="hw-dot" style="background:#28ca41;"></div>
+      <span style="font-family:var(--font-mono);font-size:10px;color:rgba(255,255,255,0.3);margin-left:16px;">almukhtar.com</span>
+    </div>
+    <div class="hw-section">
+      <div class="hw-label">Section 1 — Hero</div>
+      <div class="hw-h" style="font-size:28px;font-weight:300;">The Chosen Standard in Access.</div>
+      <div class="hw-p">Full-width dark hero with logo + tagline + animated NFC signal. Primary CTA: "View Products" / "Request Quote"</div>
+    </div>
+    <div class="hw-section">
+      <div class="hw-label">Section 2 — Product Families</div>
+      <div class="hw-p">5 category tiles with icon + name + one-line description. Hover reveals product count + link.</div>
+      <div class="hw-grid">
+        <div class="hw-block"><div class="hw-block-title">⬡ Combo Cards</div><div class="hw-block-body">Dual-frequency credentials for mixed systems</div></div>
+        <div class="hw-block"><div class="hw-block-title">◼ Access Cards</div><div class="hw-block-body">MIFARE, DESFire, T5577, EM4100</div></div>
+        <div class="hw-block"><div class="hw-block-title">◉ Readers</div><div class="hw-block-body">Desktop, wall-mount, portable programmers</div></div>
+        <div class="hw-block"><div class="hw-block-title">▲ Elevator</div><div class="hw-block-body">Floor-by-floor relay access control</div></div>
+        <div class="hw-block"><div class="hw-block-title">◈ Custom Print</div><div class="hw-block-body">Full-colour branded card production</div></div>
+        <div class="hw-block"><div class="hw-block-title">→ Get a Quote</div><div class="hw-block-body">B2B pricing form + catalog download</div></div>
+      </div>
+    </div>
+    <div class="hw-section">
+      <div class="hw-label">Section 3 — Why Al-Mukhtar</div>
+      <div class="hw-p">3 value columns: Dual-Frequency Expertise · Custom MOQ from 50 · Regional Support + Fast Delivery</div>
+    </div>
+    <div class="hw-section">
+      <div class="hw-label">Section 4 — Industries</div>
+      <div class="hw-p">Horizontal scroll of industry icons: Hotels · Corporate · Residential · Healthcare · Government · Education</div>
+    </div>
+    <div class="hw-section">
+      <div class="hw-label">Section 5 — CTA Banner</div>
+      <div class="hw-p">Dark gold-accent banner: "Ready to upgrade your access system?" + "Download Catalogue" + "Contact Sales"</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- LinkedIn Posts -->
+  <div class="section-label">3.2 — LinkedIn Content Strategy</div>
+  <h3 style="font-family:var(--font-display);font-size:28px;font-weight:600;color:var(--ink);margin-bottom:8px;">Social Media Ideas</h3>
+  <p style="color:var(--slate);font-size:14px;max-width:600px;margin-bottom:0;">B2B LinkedIn content focused on educating procurement officers, facility managers, and system integrators.</p>
+  <div class="li-grid">
+    <div class="li-card">
+      <div class="li-type">Education Post</div>
+      <div class="li-title">125 KHz vs 13.56 MHz: Which should your building use?</div>
+      <div class="li-body">A side-by-side explainer of the two main RFID frequencies — why hotels prefer NFC, and why legacy buildings still run on 125 KHz. Include our combo card as the bridge solution.</div>
+    </div>
+    <div class="li-card">
+      <div class="li-type">Product Spotlight</div>
+      <div class="li-title">One card. Two frequencies. Zero compromise.</div>
+      <div class="li-body">Showcase the DualKey Pro Combo Card with a clean product visual. "This single credential works with your old reader AND your new reader. No system swap required."</div>
+    </div>
+    <div class="li-card">
+      <div class="li-type">Use Case Story</div>
+      <div class="li-title">How a residential tower secured 32 floors with one system</div>
+      <div class="li-body">Anonymised case study: ElevateKey Pro installation in a multi-tenant high-rise. Problem → solution → result format. Engagement-focused storytelling.</div>
+    </div>
+    <div class="li-card">
+      <div class="li-type">Technical Insight</div>
+      <div class="li-title">Why DESFire EV3 is the only card worth deploying in 2025</div>
+      <div class="li-body">Technical post explaining MIFARE Classic vulnerabilities and why AES-128 encryption (DESFire EV3) should be the minimum standard for any new access deployment.</div>
+    </div>
+    <div class="li-card">
+      <div class="li-type">B2B Offer</div>
+      <div class="li-title">Custom branded cards from 50 pieces — with your logo, your colours.</div>
+      <div class="li-body">Visual-forward post showing 3 card mockups (hotel, corporate, residential). "Comment SAMPLE and we'll send a free sample pack to your office."</div>
+    </div>
+    <div class="li-card">
+      <div class="li-type">Behind the Brand</div>
+      <div class="li-title">المختار means "The Chosen." Here's what we chose to build.</div>
+      <div class="li-body">Brand story post. Humanise the company — why dual-frequency was the founding decision, the gap in the market, and the commitment to B2B quality. Personal founder voice.</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Sales Pitch -->
+  <div class="section-label">3.3 — B2B Sales Pitch</div>
+  <h3 style="font-family:var(--font-display);font-size:28px;font-weight:600;color:var(--ink);margin-bottom:8px;">Short Sales Script</h3>
+  <div class="pitch-box">
+    <blockquote>
+      "Most buildings are running two separate access systems — one on 125 KHz legacy readers, another on 13.56 MHz NFC. That means two cards per resident, two inventories to manage, and two systems to maintain. <em>Al-Mukhtar solves that in a single credential.</em> Our dual-frequency combo cards work across both your old infrastructure and your new — with no panel replacements, no downtime, and custom branding from 100 pieces. For elevator integration, our ElevateKey Pro gives you per-floor, per-resident access control that ties directly into your existing setup. We supply hotels, residential towers, corporate campuses, and government facilities across the region. Minimum orders are low, lead times are fast, and we offer full technical support for integrators."
+    </blockquote>
+    <div class="pitch-meta">
+      <div class="pitch-meta-item">
+        <span class="pitch-meta-label">Target Buyer</span>
+        <span class="pitch-meta-val">Facility Managers, Procurement, System Integrators</span>
+      </div>
+      <div class="pitch-meta-item">
+        <span class="pitch-meta-label">Key Pain</span>
+        <span class="pitch-meta-val">Dual-system complexity, legacy lock-in</span>
+      </div>
+      <div class="pitch-meta-item">
+        <span class="pitch-meta-label">Our Differentiator</span>
+        <span class="pitch-meta-val">Dual-frequency in one card, low MOQ, regional support</span>
+      </div>
+      <div class="pitch-meta-item">
+        <span class="pitch-meta-label">CTA</span>
+        <span class="pitch-meta-val">"Let us send you a sample kit — no cost."</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!--  DESIGNER HANDOFF NOTES                                        -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section class="section dark">
+<div class="page">
+  <div class="section-label" style="color:rgba(201,168,76,0.7);">For the Designer</div>
+  <h2 class="section-title" style="color:var(--white);">Designer <strong>Handoff Notes</strong></h2>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px;">
+    <div style="padding:32px;background:rgba(255,255,255,0.04);border-radius:8px;border:1px solid rgba(201,168,76,0.15);">
+      <div class="section-label" style="color:var(--gold);">Typography Specs</div>
+      <div style="color:rgba(255,255,255,0.7);font-size:13px;line-height:2;">
+        <strong style="color:var(--gold);">H1:</strong> Cormorant Garamond 300, 64–96px, line-height 1.05<br/>
+        <strong style="color:var(--gold);">H2:</strong> Cormorant Garamond 300/700, 40–56px, 1.1<br/>
+        <strong style="color:var(--gold);">H3:</strong> Cormorant Garamond 600, 24–32px<br/>
+        <strong style="color:var(--gold);">Body:</strong> DM Sans 400, 14–16px, line-height 1.65–1.75<br/>
+        <strong style="color:var(--gold);">Labels:</strong> Space Mono 400, 9–11px, tracking +0.2em, ALLCAPS<br/>
+        <strong style="color:var(--gold);">Specs:</strong> Space Mono 400, 11–12px, tracking +0.1em
+      </div>
+    </div>
+    <div style="padding:32px;background:rgba(255,255,255,0.04);border-radius:8px;border:1px solid rgba(201,168,76,0.15);">
+      <div class="section-label" style="color:var(--gold);">Spacing &amp; Layout</div>
+      <div style="color:rgba(255,255,255,0.7);font-size:13px;line-height:2;">
+        <strong style="color:var(--gold);">Grid:</strong> 12-column, 24px gutter, 40px page margin<br/>
+        <strong style="color:var(--gold);">Section padding:</strong> 100px top/bottom<br/>
+        <strong style="color:var(--gold);">Card radius:</strong> 8–10px<br/>
+        <strong style="color:var(--gold);">Dividers:</strong> 1px gold-to-transparent gradient<br/>
+        <strong style="color:var(--gold);">Button radius:</strong> 3px (sharp but not square)<br/>
+        <strong style="color:var(--gold);">Icon stroke:</strong> 1.5px, monoline, gold on dark
+      </div>
+    </div>
+    <div style="padding:32px;background:rgba(255,255,255,0.04);border-radius:8px;border:1px solid rgba(201,168,76,0.15);">
+      <div class="section-label" style="color:var(--gold);">Photography Direction</div>
+      <div style="color:rgba(255,255,255,0.7);font-size:13px;line-height:2;">
+        <strong style="color:var(--gold);">Product shots:</strong> Dark neutral background, dramatic lighting from top-left, slight reflection on surface<br/>
+        <strong style="color:var(--gold);">Lifestyle:</strong> Hands using readers in office / hotel door contexts<br/>
+        <strong style="color:var(--gold);">Tone:</strong> Cool, controlled, technical — not warm or lifestyle-soft<br/>
+        <strong style="color:var(--gold);">Style:</strong> Editorial hardware photography (ref: Apple, YubiKey)
+      </div>
+    </div>
+    <div style="padding:32px;background:rgba(255,255,255,0.04);border-radius:8px;border:1px solid rgba(201,168,76,0.15);">
+      <div class="section-label" style="color:var(--gold);">Print Catalogue Specs</div>
+      <div style="color:rgba(255,255,255,0.7);font-size:13px;line-height:2;">
+        <strong style="color:var(--gold);">Format:</strong> A4 portrait, saddle-stitched or perfect-bound<br/>
+        <strong style="color:var(--gold);">Cover:</strong> 350gsm with soft-touch laminate + Spot UV logo<br/>
+        <strong style="color:var(--gold);">Inside:</strong> 170gsm silk coated, full bleed<br/>
+        <strong style="color:var(--gold);">Color mode:</strong> CMYK with Pantone 871C (metallic gold) for logo<br/>
+        <strong style="color:var(--gold);">Bleed:</strong> 3mm all sides
+      </div>
+    </div>
+  </div>
+
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!--  FOOTER                                                        -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<footer class="catalogue-footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">المختار</div>
+      <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:0.2em;color:rgba(255,255,255,0.3);margin-top:4px;">AL-MUKHTAR ACCESS SOLUTIONS</div>
+    </div>
+    <div style="text-align:center;">
+      <div class="footer-note">Brand Identity &amp; Product Catalogue · 2025 Edition</div>
+      <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:0.15em;color:rgba(255,255,255,0.25);margin-top:4px;">The Chosen Standard in Access.</div>
+    </div>
+    <div style="text-align:right;">
+      <div class="footer-note">Confidential · B2B Use Only</div>
+      <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:0.15em;color:rgba(255,255,255,0.25);margin-top:4px;">Prepared for Designer Handoff</div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
